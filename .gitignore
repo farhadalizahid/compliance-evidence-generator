@@ -1,0 +1,17 @@
+# Python
+_pycache_/
+*.pyc
+venv/
+.venv/
+
+# Generated at runtime
+logs/*.log
+output/*.json
+output/*.csv
+output/*.html
+
+# Secrets and editor files
+.env
+*.swp
+.vscode/
+.DS_Store

@@ -1,0 +1,21 @@
+organization: "Government Enterprise Pack"
+framework: "Sample Security Baseline"
+checks:
+  - id: AC-01
+    name: Password file exists
+    type: file_exists
+    file: /etc/passwd
+  - id: AC-02
+    name: Shadow file permissions restricted
+    type: file_permission
+    file: /etc/shadow
+    max_mode: "640"
+  - id: AC-03
+    name: SSH root login disabled
+    type: file_contains
+    file: /etc/ssh/sshd_config
+    pattern: '^\s*PermitRootLogin\s+no'
+  - id: AU-01
+    name: Audit log directory writable
+    type: command
+    command: "test -w ~/compliance-lab/logs"
